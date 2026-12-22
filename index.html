@@ -754,7 +754,7 @@ dialog.lb::backdrop{background:var(--clear)}
       </div>
       <div>
         <table class="vs">
-          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r705.</caption>
+          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r706.</caption>
           <thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Stock</th><th scope="col">Peter-Pon</th></tr></thead>
           <tbody>
             <tr><th scope="row">OpenWrt</th><td class="was">14.07</td><td class="now"><span>main</span></td></tr>
@@ -841,7 +841,7 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
 
     <ul class="rc">
-      <li><b>Counted</b> 110 devices and 10 families are the library of the last release, r705: 26 ONT models described whole and 84 more known by their identity.</li>
+      <li><b>Counted</b> 113 devices and 10 families are the library of the last release, r706: 29 ONT models described whole and 84 more known by their identity.</li>
       <li><b>Checked</b> 43 recorded OLT sessions are replayed through the engine by an automatic check and compared with their expected results.</li>
       <li><b>Real page, example data</b> The pages in this chapter are fed by the project's test fixtures or by a simulated unit. The services, VLANs and names on them are examples.</li>
     </ul>
@@ -1190,11 +1190,11 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
     <div class="tally rv">
       <div><b>~350</b><span>automatic checks an image must pass before it is released.</span></div>
-      <div><b>228</b><span>behaviour and mutation test runs, plus 53 quick checks, for r705.</span></div>
+      <div><b>228</b><span>behaviour and mutation test runs, plus 53 quick checks, for r706.</span></div>
       <div><b>43</b><span>recorded OLT sessions replayed through the OMCI engine and compared with their expected answers.</span></div>
       <div><b>931</b><span>written specs.</span></div>
       <div><b>507</b><span>documented tools, their limitations included.</span></div>
-      <div><b>6,362</b><span>commits so far.</span></div>
+      <div><b>6,448</b><span>commits so far.</span></div>
     </div>
     <ol class="rules">
       <li><b>Every difference has a written reason.</b><span>The GPON drivers were updated to run on Linux 6.18. Wherever they behave differently from the original, the difference is in a register with its reason: a decision, never a mystery.</span></li>
@@ -1202,7 +1202,7 @@ dialog.lb::backdrop{background:var(--clear)}
       <li><b>Tested on real fibre.</b><span>Peter-Pon has carried real GPON traffic for months, and testers on their operators' lines have sent more than 170 reports so far.</span></li>
     </ol>
     <ul class="rc">
-      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs and quick checks are those of the r705 release. Its mutation tests alone took more than 4,900 seconds.</li>
+      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs and quick checks are those of the r706 release. Its mutation tests alone took more than 4,700 seconds.</li>
       <li><b>For example</b> On an early fibre run the session dropped every 18 seconds or so. The cause was ours: one interrupt handler where the original driver has two. It was split again, and an automatic check now stops the build if anyone merges it back.</li>
     </ul>
   </div>
