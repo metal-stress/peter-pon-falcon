@@ -629,10 +629,10 @@ dialog.lb::backdrop{background:var(--clear)}
   <div class="strip">
     <div class="wrap">
       <dl>
-        <div class="ro"><dt>Linux kernel</dt><dd><s><span class="vh">was </span>3.10.49</s><b><span data-roll data-from="3.10.49" data-to="6.18.67">6.18.67</span></b></dd></div>
+        <div class="ro"><dt>Linux kernel</dt><dd><s><span class="vh">was </span>3.10.49</s><b><span data-roll data-from="3.10.49" data-to="6.18.68">6.18.68</span></b></dd></div>
         <div class="ro"><dt>CPU cores Linux runs on</dt><dd><s><span class="vh">was </span>1</s><b><span data-roll data-from="1" data-to="2">2</span></b></dd></div>
         <div class="ro"><dt>Instruction cache Linux can use</dt><dd><s><span class="vh">was </span>8 KiB</s><b><span data-roll data-from="8" data-to="32">32</span><small>KiB</small></b></dd></div>
-        <div class="ro"><dt>Boot to first answer on the LAN</dt><dd><s><span class="vh">was </span>53.1 s</s><b><span data-roll data-from="53.1" data-to="21.0">21.0</span><small>s</small></b></dd></div>
+        <div class="ro"><dt>Boot to first answer on the LAN</dt><dd><s><span class="vh">was </span>53.1 s</s><b><span data-roll data-from="53.1" data-to="13.9">13.9</span><small>s</small></b></dd></div>
         <div class="ro"><dt>Reading 7.25 MiB of flash</dt><dd><s><span class="vh">was </span>3.18 s</s><b><span data-roll data-from="3.18" data-to="0.54">0.54</span><small>s</small></b></dd></div>
       </dl>
       <p class="strip-note">Struck through: how the stock firmware runs the same hardware. Each chapter says how its numbers were measured.</p>
@@ -652,7 +652,7 @@ dialog.lb::backdrop{background:var(--clear)}
         <div class="prose">
           <p>The Huawei MA5671A is a complete GPON terminal, an ONT, built into an SFP module. Fibre goes in one end. The other end goes into your router's SFP cage, and the module takes the place of the operator's box.</p>
           <p>It is also a computer: a FALC ON system-on-chip with a MIPS 34Kc core, 64 MB of RAM and 16 MB of flash. It runs Linux. Until now, a very old one.</p>
-          <p><strong>Peter-Pon is what it runs instead:</strong> OpenWrt main on Linux 6.18.67 with musl, the GPON drivers updated for that kernel, an OMCI engine of its own, its own tools and web pages.</p>
+          <p><strong>Peter-Pon is what it runs instead:</strong> OpenWrt main on Linux 6.18.68 with musl, the GPON drivers updated for that kernel, an OMCI engine of its own, its own tools and web pages.</p>
         </div>
       </div>
       <figure class="stick rv" style="margin:0">
@@ -754,11 +754,11 @@ dialog.lb::backdrop{background:var(--clear)}
       </div>
       <div>
         <table class="vs">
-          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r707.</caption>
+          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r708.</caption>
           <thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Stock</th><th scope="col">Peter-Pon</th></tr></thead>
           <tbody>
             <tr><th scope="row">OpenWrt</th><td class="was">14.07</td><td class="now"><span>main</span></td></tr>
-            <tr><th scope="row">Linux</th><td class="was">3.10.49</td><td class="now"><span>6.18.67</span></td></tr>
+            <tr><th scope="row">Linux</th><td class="was">3.10.49</td><td class="now"><span>6.18.68</span></td></tr>
             <tr><th scope="row">C library</th><td class="was">uClibc 0.9.33</td><td class="now"><span>musl</span></td></tr>
             <tr><th scope="row">GPON drivers</th><td class="was">built for Linux 3.10</td><td class="now"><span>updated to run on Linux 6.18</span></td></tr>
             <tr><th scope="row">OMCI daemon</th><td class="was">the stock one</td><td class="now"><span>our own</span></td></tr>
@@ -841,7 +841,7 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
 
     <ul class="rc">
-      <li><b>Counted</b> 113 devices and 10 families are the library of the last release, r707: 29 ONT models described whole and 84 more known by their identity.</li>
+      <li><b>Counted</b> 113 devices and 10 families are the library of the last release, r708: 29 ONT models described whole and 84 more known by their identity.</li>
       <li><b>Checked</b> 43 recorded OLT sessions are replayed through the engine by an automatic check and compared with their expected results.</li>
       <li><b>Real page, example data</b> The pages in this chapter are fed by the project's test fixtures or by a simulated unit. The services, VLANs and names on them are examples.</li>
     </ul>
@@ -969,6 +969,7 @@ dialog.lb::backdrop{background:var(--clear)}
         <div class="prose">
           <p>The stock driver reads the flash four bytes per command at 50 MHz: 2,335 KiB/s. Peter-Pon reads it through the SPI controller's memory-mapped window, at 100 MHz, on four data lines. The boot loader got the same clock, and loads the kernel in 1.56 s instead of 3.68.</p>
           <p>A modern kernel is heavier than a 2014 one: on this chip a system call, a fork or an exec cost 1.7 to 2 times what they did on 3.10. The work in these three chapters is part of how the boot still ended up shorter.</p>
+          <p>r708 went after every second that was left. The start is a third shorter than it was in r704, a restart ends after 17 s instead of r707's 23, and the first web page opens in 0.2 s instead of 1.4. When the module restarts, the internet runs until the last moment: the driver tells the operator's OLT right before the reset.</p>
         </div>
       </div>
 
@@ -988,7 +989,7 @@ dialog.lb::backdrop{background:var(--clear)}
             <div class="race-ghost" id="race-ghost" aria-hidden="true"></div>
           </div>
           <div class="lane ours" data-lane="ours">
-            <div class="lane-top"><span>Peter-Pon · Linux 6.18</span><span class="lane-t">20.95 s</span></div>
+            <div class="lane-top"><span>Peter-Pon · Linux 6.18</span><span class="lane-t">13.93 s</span></div>
             <div class="lane-track"></div>
             <ol class="ms"></ol>
           </div>
@@ -997,13 +998,14 @@ dialog.lb::backdrop{background:var(--clear)}
             <div class="lane-track"></div>
             <ol class="ms"></ol>
           </div>
-          <p class="race-end up" id="race-end">On the network <u>32.2 s sooner</u>.</p>
+          <p class="race-end up" id="race-end">On the network <u>39.2 s sooner</u>.</p>
           <button type="button" class="lnk" id="race-go">Race again</button>
         </div>
       </div>
       <ul class="rc">
         <li><b>Replay</b> The flash bars play back two measured durations: <code>dd</code> of one 7.25 MiB flash partition on the bench unit, before (3.18 s) and after (0.54 s; 0.89 s on two lines). The before figure is the stock read method at the stock clock, measured on our own kernel before the change.</li>
-        <li><b>Replay</b> The race is not a live recording. Its milestones are host-clock times read from the serial captures of two flash boots of the same bench unit, from the boot loader's <code>boot</code> command to the first ping answer: the stock-lineage firmware on 2026-09-27 and Peter-Pon r704 on 2026-12-15.</li>
+        <li><b>Replay</b> The race is not a live recording. Its milestones are host-clock times read from the serial captures of two flash boots of the same bench unit, from the boot loader's <code>boot</code> command to the first ping answer: the stock-lineage firmware on 2026-09-27 and Peter-Pon r708 on 2026-12-24.</li>
+        <li><b>Measured</b> The restart: the bench unit, from the command to the first ping answer, r707 against r708. The first page: its first login page after a start.</li>
       </ul>
     </article>
 
@@ -1070,6 +1072,7 @@ dialog.lb::backdrop{background:var(--clear)}
       <ul>
         <li><b>Health check.</b> Reads the flash chip's own status and error-correction registers, read only: the part and its identity, bit errors it corrected, a program or erase failure it latched.</li>
         <li><b>Data check.</b> Scans the partitions for bit errors, checks each firmware slot (kernel checksum, root filesystem, release, packages) and compares the two slots.</li>
+        <li><b>Upgrade while it works.</b> The new firmware goes into the other slot, is read back and checked, all with the line up. You restart into it when you want, with your settings; the firmware you had stays where it was.</li>
         <li><b>Copy, resize, back up.</b> Copy the running firmware to the other slot as a fallback, change the split between the two slots or use one large slot, and download a backup of the whole chip.</li>
       </ul>
     </div>
@@ -1190,11 +1193,11 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
     <div class="tally rv">
       <div><b>~350</b><span>automatic checks an image must pass before it is released.</span></div>
-      <div><b>229</b><span>behaviour and mutation test runs, plus 53 quick checks, for r707.</span></div>
+      <div><b>232</b><span>behaviour and mutation test runs, for r708.</span></div>
       <div><b>43</b><span>recorded OLT sessions replayed through the OMCI engine and compared with their expected answers.</span></div>
       <div><b>931</b><span>written specs.</span></div>
       <div><b>507</b><span>documented tools, their limitations included.</span></div>
-      <div><b>6,506</b><span>commits so far.</span></div>
+      <div><b>6,635</b><span>commits so far.</span></div>
     </div>
     <ol class="rules">
       <li><b>Every difference has a written reason.</b><span>The GPON drivers were updated to run on Linux 6.18. Wherever they behave differently from the original, the difference is in a register with its reason: a decision, never a mystery.</span></li>
@@ -1202,7 +1205,7 @@ dialog.lb::backdrop{background:var(--clear)}
       <li><b>Tested on real fibre.</b><span>Peter-Pon has carried real GPON traffic for months, and testers on their operators' lines have sent more than 170 reports so far.</span></li>
     </ol>
     <ul class="rc">
-      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs and quick checks are those of the r707 release. Its mutation tests alone took more than 4,700 seconds.</li>
+      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs are those of the r708 release. Its mutation tests alone took more than an hour of processor time.</li>
       <li><b>For example</b> On an early fibre run the session dropped every 18 seconds or so. The cause was ours: one interrupt handler where the original driver has two. It was split again, and an automatic check now stops the build if anyone merges it back.</li>
     </ul>
   </div>
@@ -1227,7 +1230,7 @@ dialog.lb::backdrop{background:var(--clear)}
       <figcaption><span class="real">Real page</span> <b>The plan, before anything is written.</b> Every step in order, the way back, one confirmation. The module behind it is simulated, so the values are examples.</figcaption>
     </figure>
     <ul class="rc">
-      <li><b>Tested on</b> a real MA5671A, from Linux and from Windows 11: the upgrade, the other image, both images, and the installation over a community build of the vendor's firmware. Not yet on a real Nokia G-010S-A or Zyxel PMG3000-D20B, nor on a Mac, and the program says so itself.</li>
+      <li><b>Tested on</b> a real MA5671A, from Linux and from Windows 11: the upgrade, the other image, both images, and the installation over a community build of the vendor's firmware. A user has installed with it on a real Nokia G-010S-A. Not yet on a real Zyxel PMG3000-D20B, nor on a Mac, and the program says so itself.</li>
     </ul>
   </div>
 </section>
@@ -1657,7 +1660,7 @@ dialog.lb::backdrop{background:var(--clear)}
     if (!race) return;
     var SPAN = 55, SPEED = 4;
     var DATA = {
-      ours: { end: +'20.95', ms: [[+'2.81', 'kernel starts'], [+'8.26', 'init starts'], [+'13.22', 'packet engine loaded'], [+'20.95', 'on the network']] },
+      ours: { end: +'13.93', ms: [[+'2.75', 'kernel starts'], [+'5.82', 'init starts'], [+'8.43', 'packet engine loaded'], [+'13.93', 'on the network']] },
       stock: { end: 53.14, ms: [[3.16, 'kernel starts'], [10.45, 'init starts'], [34.77, 'packet engine loaded'], [53.14, 'on the network']] }
     };
     var clock = document.getElementById('race-t'), endEl = document.getElementById('race-end'), go = document.getElementById('race-go');
