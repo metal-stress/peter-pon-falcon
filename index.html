@@ -754,7 +754,7 @@ dialog.lb::backdrop{background:var(--clear)}
       </div>
       <div>
         <table class="vs">
-          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r708.</caption>
+          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r709.</caption>
           <thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Stock</th><th scope="col">Peter-Pon</th></tr></thead>
           <tbody>
             <tr><th scope="row">OpenWrt</th><td class="was">14.07</td><td class="now"><span>main</span></td></tr>
@@ -812,7 +812,7 @@ dialog.lb::backdrop{background:var(--clear)}
         <div class="prose">
           <p>Internet, TV, voice: whatever the OLT provisions is delivered to the router's port the way the OLT configured it. Nothing ends on the stick.</p>
           <p>The Connection page draws one coloured lane per service: the operator's VLAN on the left, what the router gets on the right, what the module does in between. Five steps from light to traffic, and a plain sentence when one of them fails.</p>
-          <p>Behind that sentence is an assistant that knows 163 conditions. Most people will only ever see &ldquo;Fibre link up&rdquo;.</p>
+          <p>Behind that sentence is an assistant that knows 166 conditions. Most people will only ever see &ldquo;Fibre link up&rdquo;.</p>
         </div>
       </div>
       <div>
@@ -841,7 +841,7 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
 
     <ul class="rc">
-      <li><b>Counted</b> 113 devices and 10 families are the library of the last release, r708: 29 ONT models described whole and 84 more known by their identity.</li>
+      <li><b>Counted</b> 114 devices and 10 families are the library of the last release, r709: 33 ONT models described whole and 81 more known by their identity.</li>
       <li><b>Checked</b> 43 recorded OLT sessions are replayed through the engine by an automatic check and compared with their expected results.</li>
       <li><b>Real page, example data</b> The pages in this chapter are fed by the project's test fixtures or by a simulated unit. The services, VLANs and names on them are examples.</li>
     </ul>
@@ -1193,7 +1193,7 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
     <div class="tally rv">
       <div><b>~350</b><span>automatic checks an image must pass before it is released.</span></div>
-      <div><b>232</b><span>behaviour and mutation test runs, for r708.</span></div>
+      <div><b>236</b><span>behaviour and mutation test runs, for r709.</span></div>
       <div><b>43</b><span>recorded OLT sessions replayed through the OMCI engine and compared with their expected answers.</span></div>
       <div><b>931</b><span>written specs.</span></div>
       <div><b>507</b><span>documented tools, their limitations included.</span></div>
@@ -1205,7 +1205,7 @@ dialog.lb::backdrop{background:var(--clear)}
       <li><b>Tested on real fibre.</b><span>Peter-Pon has carried real GPON traffic for months, and testers on their operators' lines have sent more than 170 reports so far.</span></li>
     </ol>
     <ul class="rc">
-      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs are those of the r708 release. Its mutation tests alone took more than an hour of processor time.</li>
+      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs are those of the r709 release. Its mutation tests alone took more than an hour of processor time.</li>
       <li><b>For example</b> On an early fibre run the session dropped every 18 seconds or so. The cause was ours: one interrupt handler where the original driver has two. It was split again, and an automatic check now stops the build if anyone merges it back.</li>
     </ul>
   </div>
