@@ -754,7 +754,7 @@ dialog.lb::backdrop{background:var(--clear)}
       </div>
       <div>
         <table class="vs">
-          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r709.</caption>
+          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r710.</caption>
           <thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Stock</th><th scope="col">Peter-Pon</th></tr></thead>
           <tbody>
             <tr><th scope="row">OpenWrt</th><td class="was">14.07</td><td class="now"><span>main</span></td></tr>
@@ -841,7 +841,7 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
 
     <ul class="rc">
-      <li><b>Counted</b> 114 devices and 10 families are the library of the last release, r709: 33 ONT models described whole and 81 more known by their identity.</li>
+      <li><b>Counted</b> 116 devices and 10 families are the library of the last release, r710: 35 ONT models described whole and 81 more known by their identity.</li>
       <li><b>Checked</b> 43 recorded OLT sessions are replayed through the engine by an automatic check and compared with their expected results.</li>
       <li><b>Real page, example data</b> The pages in this chapter are fed by the project's test fixtures or by a simulated unit. The services, VLANs and names on them are examples.</li>
     </ul>
@@ -1193,7 +1193,7 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
     <div class="tally rv">
       <div><b>~350</b><span>automatic checks an image must pass before it is released.</span></div>
-      <div><b>236</b><span>behaviour and mutation test runs, for r709.</span></div>
+      <div><b>237</b><span>behaviour and mutation test runs, for r710.</span></div>
       <div><b>43</b><span>recorded OLT sessions replayed through the OMCI engine and compared with their expected answers.</span></div>
       <div><b>931</b><span>written specs.</span></div>
       <div><b>507</b><span>documented tools, their limitations included.</span></div>
@@ -1205,7 +1205,7 @@ dialog.lb::backdrop{background:var(--clear)}
       <li><b>Tested on real fibre.</b><span>Peter-Pon has carried real GPON traffic for months, and testers on their operators' lines have sent more than 170 reports so far.</span></li>
     </ol>
     <ul class="rc">
-      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs are those of the r709 release. Its mutation tests alone took more than an hour of processor time.</li>
+      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs are those of the r710 release. Its mutation tests alone took more than an hour of processor time.</li>
       <li><b>For example</b> On an early fibre run the session dropped every 18 seconds or so. The cause was ours: one interrupt handler where the original driver has two. It was split again, and an automatic check now stops the build if anyone merges it back.</li>
     </ul>
   </div>
@@ -1220,7 +1220,7 @@ dialog.lb::backdrop{background:var(--clear)}
         <h2>One program puts it on.</h2>
       </header>
       <div class="prose">
-        <p>ponfigurator runs on Linux, Windows and macOS, with pages in your browser or a console. Give it the module's address and the release archive. It reads the module, backs up the whole flash, shows every write before it happens and waits for one confirmation.</p>
+        <p>ponfigurator runs on Linux, Windows and macOS, with pages in your browser or a console. Unpack the release and start it: it finds the module, backs up the whole flash, shows every write before it happens and waits for one confirmation.</p>
         <p>Then it sets the module up: its address, its password, the identity on the fibre. On a module with two firmware images it writes one or both, and you choose the one that starts.</p>
         <p>It writes nothing by itself. The release's own install script does, exactly as when you run it by hand.</p>
       </div>
@@ -1230,7 +1230,7 @@ dialog.lb::backdrop{background:var(--clear)}
       <figcaption><span class="real">Real page</span> <b>The plan, before anything is written.</b> Every step in order, the way back, one confirmation. The module behind it is simulated, so the values are examples.</figcaption>
     </figure>
     <ul class="rc">
-      <li><b>Tested on</b> a real MA5671A, from Linux and from Windows 11: the upgrade, the other image, both images, and the installation over a community build of the vendor's firmware. A user has installed with it on a real Nokia G-010S-A. Not yet on a real Zyxel PMG3000-D20B, nor on a Mac, and the program says so itself.</li>
+      <li><b>Tested on</b> a real MA5671A, from Linux and from Windows 11: the upgrade, the other image, both images, and the installation over a community build of the vendor's firmware. A user has installed with it on a real Nokia G-010S-A. It has started and read a module on an Apple silicon Mac. No installation yet from a Mac or on a real Zyxel PMG3000-D20B, and the program says so itself.</li>
     </ul>
   </div>
 </section>
