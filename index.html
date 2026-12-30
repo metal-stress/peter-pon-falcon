@@ -695,7 +695,7 @@ dialog.lb::backdrop{background:var(--clear)}
         <div class="p-node"><b>Router</b><small>yours</small></div>
       </div>
       <p class="fig-note"><b>Diagram</b> Where the stick sits. To the left it speaks GPON and OMCI to the operator's equipment; to the right it hands your router an Ethernet link.</p>
-      <p class="boards"><b>One image, three board designs, five models.</b> Huawei MA5671A, Nokia G-010S-P and FS GPON-ONU-34-20BI are one board; Zyxel PMG3000-D20B and Nokia G-010S-A are the other two. The G-010S-A and PMG3000-D20B paths are experimental: a G-010S-A has carried a line, a PMG3000-D20B has run off fibre.</p>
+      <p class="boards"><b>One image, three board designs, five models.</b> Huawei MA5671A, Nokia G-010S-P and FS GPON-ONU-34-20BI are one board; Zyxel PMG3000-D20B and Nokia G-010S-A are the other two. The G-010S-A and PMG3000-D20B paths are experimental: users run their lines on both.</p>
     </figure>
   </div>
 </section>
@@ -754,7 +754,7 @@ dialog.lb::backdrop{background:var(--clear)}
       </div>
       <div>
         <table class="vs">
-          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r710.</caption>
+          <caption>Stock: the firmware lineage the MA5671A shipped with. Peter-Pon: the last release, r711.</caption>
           <thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Stock</th><th scope="col">Peter-Pon</th></tr></thead>
           <tbody>
             <tr><th scope="row">OpenWrt</th><td class="was">14.07</td><td class="now"><span>main</span></td></tr>
@@ -783,7 +783,7 @@ dialog.lb::backdrop{background:var(--clear)}
       </header>
       <div class="prose">
         <p>A GPON line is run over OMCI. The operator's OLT questions whatever sits at the end of the fibre, then decides which services to set up, and how.</p>
-        <p>Peter-Pon's own OMCI engine answers the way the ONT your operator expects would answer, from a library of <strong>110 devices in ten OMCI software families</strong>. You type the identity; the engine works out the rest.</p>
+        <p>Peter-Pon's own OMCI engine answers the way the ONT your operator expects would answer, from a library of <strong>117 devices in ten OMCI software families</strong>. You type the identity; the engine works out the rest.</p>
         <p>The ONU Configuration page lays that out as three steps, left to right, from the operator to your router. Each step shows where it stands.</p>
       </div>
     </div>
@@ -841,8 +841,8 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
 
     <ul class="rc">
-      <li><b>Counted</b> 116 devices and 10 families are the library of the last release, r710: 35 ONT models described whole and 81 more known by their identity.</li>
-      <li><b>Checked</b> 43 recorded OLT sessions are replayed through the engine by an automatic check and compared with their expected results.</li>
+      <li><b>Counted</b> 117 devices and 10 families are the library of the last release, r711: 36 ONT models described whole and 81 more known by their identity.</li>
+      <li><b>Checked</b> 44 recorded OLT sessions are replayed through the engine by an automatic check and compared with their expected results.</li>
       <li><b>Real page, example data</b> The pages in this chapter are fed by the project's test fixtures or by a simulated unit. The services, VLANs and names on them are examples.</li>
     </ul>
   </div>
@@ -1022,7 +1022,7 @@ dialog.lb::backdrop{background:var(--clear)}
       </header>
       <div class="prose">
         <p>Peter-Pon gives you the whole machine, with a label on every control and a lock on the ones that can strand it.</p>
-        <p>Twelve pages of its own in LuCI, in Simple and Expert modes, on three themes, in English with seven more languages as packages. One static program, <code>omng</code>, that holds every tool. And a logger whose brief was three words long: &ldquo;we want everything&rdquo;.</p>
+        <p>Twelve pages of its own in LuCI, in Simple and Expert modes, on three themes, in English and eight more languages: Arabic, Chinese, Italian, Malay, Portuguese, Russian, Turkish and Ukrainian. One static program, <code>omng</code>, that holds every tool. And a logger whose brief was three words long: &ldquo;we want everything&rdquo;.</p>
         <p class="applets" style="margin-top:6px" aria-label="Some of the applets of the omng program"><b>omng</b> <span>flash_map</span><span>flash_health</span><span>slot_inspect</span><span>uboot_inspect</span><span>stick_id</span><span>profile</span><span>vlan_hw</span><span>us_grant</span><span>goi_decode</span><span>gtop</span><span>otop</span><span>agent</span></p>
         <p>The OMCI database entity by entity, the queues and shapers the OLT set up, the flash chip's own health registers, the firmware slot you are not running: each has a page or a command. Click any screen on this page to see it larger.</p>
       </div>
@@ -1135,7 +1135,7 @@ dialog.lb::backdrop{background:var(--clear)}
 
     <div class="four rv">
       <div><b>30</b><span>verbs</span></div>
-      <div><b>142</b><span>settings, each with its effect and its owner</span></div>
+      <div><b>146</b><span>settings, each with its effect and its owner</span></div>
       <div><b>41</b><span>status documents</span></div>
       <div><b>13</b><span>kinds of event</span></div>
     </div>
@@ -1193,11 +1193,11 @@ dialog.lb::backdrop{background:var(--clear)}
     </div>
     <div class="tally rv">
       <div><b>~350</b><span>automatic checks an image must pass before it is released.</span></div>
-      <div><b>237</b><span>behaviour and mutation test runs, for r710.</span></div>
-      <div><b>43</b><span>recorded OLT sessions replayed through the OMCI engine and compared with their expected answers.</span></div>
+      <div><b>240</b><span>behaviour and mutation test runs, for r711.</span></div>
+      <div><b>44</b><span>recorded OLT sessions replayed through the OMCI engine and compared with their expected answers.</span></div>
       <div><b>931</b><span>written specs.</span></div>
-      <div><b>507</b><span>documented tools, their limitations included.</span></div>
-      <div><b>6,635</b><span>commits so far.</span></div>
+      <div><b>530</b><span>documented tools, their limitations included.</span></div>
+      <div><b>7,191</b><span>commits so far.</span></div>
     </div>
     <ol class="rules">
       <li><b>Every difference has a written reason.</b><span>The GPON drivers were updated to run on Linux 6.18. Wherever they behave differently from the original, the difference is in a register with its reason: a decision, never a mystery.</span></li>
@@ -1205,7 +1205,7 @@ dialog.lb::backdrop{background:var(--clear)}
       <li><b>Tested on real fibre.</b><span>Peter-Pon has carried real GPON traffic for months, and testers on their operators' lines have sent more than 170 reports so far.</span></li>
     </ol>
     <ul class="rc">
-      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs are those of the r710 release. Its mutation tests alone took more than an hour of processor time.</li>
+      <li><b>Counted</b> The automatic checks are the numbered sections of the release script; the test runs are those of the r711 release. Its mutation tests alone took more than an hour of processor time.</li>
       <li><b>For example</b> On an early fibre run the session dropped every 18 seconds or so. The cause was ours: one interrupt handler where the original driver has two. It was split again, and an automatic check now stops the build if anyone merges it back.</li>
     </ul>
   </div>
@@ -1245,7 +1245,7 @@ dialog.lb::backdrop{background:var(--clear)}
     <ol class="rules">
       <li><b>Improve it.</b><span>Pull requests are welcome: a fix, a better page, support for another stick.</span></li>
       <li><b>Share it.</b><span>Pass it on to anyone with a GPON stick in a drawer.</span></li>
-      <li><b>Fork it, port it.</b><span>Take it to other platforms and make it yours.</span></li>
+      <li><b>Fork it, port it.</b><span>Take it to other platforms and make it yours. The OMCI engine no longer needs this chip, and <a href="https://github.com/metal-stress/peter-pon-openwrt-falcon/blob/main/tree/package/gpon/omci-utils-ng/src/PORTING.md">a guide</a> says what another one has to bring.</span></li>
       <li><b>Credit it.</b><span>If you build on Peter-Pon, a credit to the project and a link back to it are much appreciated.</span></li>
     </ol>
   </div>
